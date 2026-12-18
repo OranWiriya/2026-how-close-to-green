@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Ekkamai Vibe (display) — self-hosted from public/fonts/
+   Official family weights: Regular 400, Bold 700, Heavy 900 (SIL OFL 1.1).
+   Requests for 600 (semibold) resolve to the nearest available face, Bold.
+   ========================================================================== */
+@font-face {
+  font-family: 'Ekkamai Vibe';
+  src:
+    url('/fonts/EkkamaiVibe-Regular.woff2') format('woff2'),
+    url('/fonts/EkkamaiVibe-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ekkamai Vibe';
+  src:
+    url('/fonts/EkkamaiVibe-Bold.woff2') format('woff2'),
+    url('/fonts/EkkamaiVibe-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ekkamai Vibe';
+  src:
+    url('/fonts/EkkamaiVibe-Heavy.woff2') format('woff2'),
+    url('/fonts/EkkamaiVibe-Heavy.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Color Palette */
+    --color-primary-green: #2c926a;
+    --color-light-green: #eaf4ab;
+    --color-secondary-purple: #922c84;
+    --color-white: #fafafa;
+    --color-dark-green: #0d2c11;
+
+    /* Typography */
+    --font-display: 'Ekkamai Vibe', 'Anuphan', 'IBM Plex Sans Thai', -apple-system,
+      BlinkMacSystemFont, sans-serif;
+    --font-sans: 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+      Roboto, sans-serif;
+
+    /* Spacing Scale: 4, 8, 12, 16, 24, 32, 48, 64, 128 */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-32: 128px;
+
+    /* Grid System: 8 columns, 64px desktop margin, 24px gutter */
+    --container-max: 1440px;
+    --grid-margin-mobile: 16px;
+    --grid-margin-tablet: 32px;
+    --grid-margin-desktop: 64px;
+    --grid-gutter: 24px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-brand-white font-sans leading-[1.65] text-brand-dark;
+    margin: 0;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-light-green);
+    color: var(--color-dark-green);
+  }
+
+  h1,
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    /* Remove movement, but keep short color/opacity feedback (e.g. the CTA
+       text-weight crossfade) so reduced-motion users still get state cues. */
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition-property: color, background-color, border-color, outline-color,
+        text-decoration-color, fill, stroke, opacity !important;
+      transition-duration: 200ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+
+  /* Inline emphasis used inside long-form copy */
+  .highlight-light-green {
+    @apply font-semibold text-brand-light underline decoration-brand-light decoration-[1.5px] underline-offset-4;
+  }
+
+  .highlight-dark {
+    @apply font-semibold text-brand-dark underline decoration-brand-dark decoration-[1.5px] underline-offset-4;
+  }
+}
+
+/* Hero CTA arrow: on hover it slides down until it leaves the icon box,
+   re-enters from the top, then springs back into its resting position. */
+@keyframes cta-arrow-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.55, 0, 0.55, 0.2);
+  }
+
+  38% {
+    transform: translateY(140%);
+    opacity: 0;
+    animation-timing-function: linear;
+  }
+
+  39% {
+    transform: translateY(-140%);
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Hero CTA label: Ekkamai Vibe ships only static 400 / 700 / 900 faces, so
+   font-weight cannot interpolate. On hover the Regular layer itself morphs
+   toward Heavy by growing its outline stroke (paint-order keeps the growth
+   outside the glyph) and widening ~15.4%, then a brief crossfade settles onto
+   the real Heavy 900 face. --sw is registered so its length can transition. */
+@property --sw {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.cta-label-regular {
+  --sw: 0px;
+  -webkit-text-stroke-width: var(--sw);
+  paint-order: stroke fill;
+  transform: scaleX(1);
+  transform-origin: left center;
+  opacity: 1;
+  transition:
+    --sw 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 120ms linear;
+}
+
+.cta-label-heavy {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .cta-arrow {
+    animation: cta-arrow-drop 0.85s both;
+  }
+
+  .group:hover .cta-label-regular {
+    --sw: 1.15px;
+    transform: scaleX(1.154);
+    opacity: 0;
+    transition:
+      --sw 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 340ms cubic-bezier(0.4, 0, 0.2, 1),
+      opacity 90ms linear 250ms;
+  }
+
+  .group:hover .cta-label-heavy {
+    opacity: 1;
+    transition: opacity 90ms ease-out 250ms;
+  }
+}
+
+/* Reduced motion strips the stroke/transform transition (they snap, invisible
+   while Regular fades out), so drop the settle delay and keep a plain 200ms
+   opacity crossfade. */
+@media (prefers-reduced-motion: reduce) {
+
+  .group:hover .cta-label-regular,
+  .group:hover .cta-label-heavy {
+    transition-delay: 0ms !important;
+  }
+}
