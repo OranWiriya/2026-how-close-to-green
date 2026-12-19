@@ -4,6 +4,17 @@ import { ParkCarousel } from '../ui/ParkCarousel'
 import { hero } from '../../data/hero'
 import { sectionIds } from '../../data/site'
 
+function renderTitleLine(text: string) {
+  return Array.from(
+    new Intl.Segmenter('th', { granularity: 'grapheme' }).segment(text),
+    ({ segment }, index) => (
+      <span key={index} data-hero-title-char className="inline-block">
+        {segment}
+      </span>
+    ),
+  )
+}
+
 export function HeroSection() {
   const [mainSlot, leftSlot, rightSlot] = hero.imageSlots
 
@@ -23,19 +34,26 @@ export function HeroSection() {
         {/* Left column: display headline & scroll CTA */}
         <div className="flex min-w-0 flex-col px-4 md:px-8 lg:min-h-0 lg:pl-16 lg:pr-0">
           <div
-            data-reveal
             className="flex min-h-0 flex-1 flex-col justify-center gap-1 py-2 md:gap-5 md:py-6 lg:gap-[clamp(1rem,3svh,1.75rem)] lg:py-[clamp(1rem,4svh,3rem)]"
           >
-            <h1 className="font-display text-[clamp(48px,calc(30vw_-_38px),70px)] font-bold leading-[1.04] tracking-[-0.03em] text-brand-dark md:text-[clamp(56px,8vw,84px)] lg:text-[clamp(56px,min(8.9vw,13svh),128px)]">
-              <span className="block">{hero.title.line1}</span>
+            <h1
+              aria-label={`${hero.title.line1} ${hero.title.line2}`}
+              className="font-display text-[clamp(48px,calc(30vw_-_38px),70px)] font-bold leading-[1.04] tracking-[-0.03em] text-brand-dark md:text-[clamp(56px,8vw,84px)] lg:text-[clamp(56px,min(8.9vw,13svh),128px)]"
+            >
+              <span aria-hidden="true" className="block">
+                {renderTitleLine(hero.title.line1)}
+              </span>
               <span className="inline-flex items-center gap-[clamp(0.75rem,9vw,1.75rem)] lg:flex lg:w-full lg:gap-[0.5em]">
-                <span>{hero.title.line2}</span>
+                <span aria-hidden="true">
+                  {renderTitleLine(hero.title.line2)}
+                </span>
                 {/* The tight viewBox keeps the tree close beside the headline. */}
                 <svg
                   viewBox="6 6 52 52"
                   fill="currentColor"
                   xmlns="http://www.w3.org/2000/svg"
                   aria-hidden="true"
+                  data-hero-title-icon
                   className="inline-block h-[0.8em] w-[0.8em] shrink-0 text-brand-green lg:h-[0.68em] lg:w-[0.68em]"
                 >
                   <path d="M32 6C23.5 6 16.8 11.6 15.6 19.2C10.1 20.6 6 25.6 6 31.6C6 38.7 11.7 44.4 18.8 44.4H28V56C28 57.1 28.9 58 30 58H34C35.1 58 36 57.1 36 56V44.4H45.2C52.3 44.4 58 38.7 58 31.6C58 25.6 53.9 20.6 48.4 19.2C47.2 11.6 40.5 6 32 6Z" />
@@ -43,12 +61,15 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="w-full text-[16px] leading-[1.7] text-brand-dark/[0.82] lg:text-[clamp(14px,4.4svh,32px)]">
+            <p
+              data-hero-subtitle
+              className="w-full text-[16px] leading-[1.7] text-brand-dark/[0.82] lg:text-[clamp(14px,4.4svh,32px)]"
+            >
               {hero.subtitle}
             </p>
           </div>
 
-          <div data-reveal className="mt-4 pb-2 md:mt-0 lg:pb-6">
+          <div data-hero-cta className="mt-4 pb-2 md:mt-0 lg:pb-6">
             <LinkButton
               href={hero.cta.href}
               icon={ArrowDown}
