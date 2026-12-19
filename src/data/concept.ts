@@ -42,7 +42,7 @@ export const concept = {
 } as const
 
 export const conceptCircleFills: Record<ConceptCircleTone, string> = {
-  green: '#2c926a',
+  green: '#2C923A',
   dark: '#0d2c11',
   light: '#eaf4ab',
 }

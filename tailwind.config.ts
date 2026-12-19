@@ -16,7 +16,7 @@ export default {
     extend: {
       colors: {
         brand: {
-          green: '#2c926a',
+          green: '#2C923A',
           light: '#eaf4ab',
           purple: '#922c84',
           white: '#FAFAFA',
