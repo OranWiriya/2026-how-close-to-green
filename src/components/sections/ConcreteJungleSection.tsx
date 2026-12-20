@@ -32,14 +32,22 @@ export function ConcreteJungleSection() {
                   className="flex flex-col gap-6 md:col-span-4"
                 >
                   <div className="flex flex-col gap-6 lg:grid lg:gap-0">
-                    {concrete.paragraphs.map((paragraph) => (
+                    {concrete.paragraphs.map((paragraph, index) => (
                       <div
                         key={paragraph}
                         data-concrete-item
                         className="lg:col-start-1 lg:row-start-1 lg:self-center"
                       >
+
                         <p className="text-[16px] leading-[1.75] text-brand-white/[0.94] md:text-[20px]">
-                          <RichText text={paragraph} highlightClassName="highlight-light-green" />
+                          <RichText
+                            text={paragraph}
+                            highlightClassName={
+                              index === 0
+                                ? "highlight-light-green concrete-stat"
+                                : "highlight-light-green"
+                            }
+                          />
                         </p>
                       </div>
                     ))}
@@ -62,12 +70,15 @@ export function ConcreteJungleSection() {
               <div
                 data-concrete-callout
                 data-reveal
-                className="mx-auto mt-16 max-w-[680px] text-center lg:mt-0"
+                className="mx-auto mt-16 max-w-[860px] text-center lg:mt-0"
               >
-                <p className="text-[clamp(20px,2.6vw,28px)] leading-[1.5] text-brand-white">
+                <p className="text-[22px] leading-[1.5] text-brand-white md:text-[32px] lg:text-[48px]">
                   {concrete.callout.map((line, index) => (
                     <span key={line}>
-                      <RichText text={line} highlightClassName="highlight-light-green" />
+                      <RichText
+                        text={line}
+                        highlightClassName="highlight-light-green concrete-stat concrete-stat--callout"
+                      />
                       {index < concrete.callout.length - 1 ? <br /> : null}
                     </span>
                   ))}

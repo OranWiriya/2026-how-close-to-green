@@ -1,0 +1,74 @@
+/* Page loader ------------------------------------------------------------ */
+.page-loader__icon {
+  transform-origin: 50% 50%;
+  /* Hold the tiny starting pose until the browser is ready to play smoothly. */
+  transform: scale(0.04) rotate(-12deg);
+  overflow: visible;
+  will-change: transform;
+}
+
+/*
+ * Runs as CSS animations on the compositor so the entrance and expansion stay
+ * smooth even while the rest of the page is still doing heavy work on the
+ * main thread.
+ */
+.page-loader--arriving .page-loader__icon {
+  animation: page-loader-arrive 600ms both;
+}
+
+.page-loader--expanding .page-loader__icon {
+  animation: page-loader-expand 520ms both;
+}
+
+/*
+ * Arrive: 0–300ms zoom in from a tiny speck (ease-out), then 300–600ms
+ * springy squash-and-sway settle.
+ */
+@keyframes page-loader-arrive {
+  0% {
+    transform: scale(0.04) rotate(-12deg);
+    animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1);
+  }
+  50% {
+    transform: scale(1) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+  71.67% {
+    transform: scale(1.16, 0.84) rotate(4deg);
+    animation-timing-function: ease-in-out;
+  }
+  86.67% {
+    transform: scale(0.955, 1.055) rotate(-2deg);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/*
+ * Expand: a tiny anticipation squash, then accelerate forward until the tree
+ * is larger than the whole viewport. `--page-loader-end-scale` is set from JS
+ * from the real viewport and icon size.
+ */
+@keyframes page-loader-expand {
+  0% {
+    transform: scale(1) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.7, 0.5);
+  }
+  16% {
+    transform: scale(0.9, 1.1) rotate(-3deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.45);
+  }
+  100% {
+    transform: scale(var(--page-loader-end-scale, 16)) rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader__icon {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}

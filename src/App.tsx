@@ -1,4 +1,5 @@
 import { useGsapReveal } from './hooks/useGsapReveal'
+import { PageLoader } from './components/ui/PageLoader'
 import { HeroSection } from './components/sections/HeroSection'
 import { ConcreteJungleSection } from './components/sections/ConcreteJungleSection'
 import { PolicyIntroSection } from './components/sections/PolicyIntroSection'
@@ -15,20 +16,23 @@ export default function App() {
   const scope = useGsapReveal<HTMLDivElement>()
 
   return (
-    <div ref={scope}>
-      <main>
-        <HeroSection />
-        <ConcreteJungleSection />
-        <PolicyIntroSection />
-        <ConceptSection />
-        <ProgressSection />
-        <PivotSection />
-        <ChallengeSection />
-        <ResponseSection />
-        <SynthesisSection />
-        <ReferencesSection />
-      </main>
-      <FooterSection />
-    </div>
+    <>
+      <PageLoader />
+      <div ref={scope}>
+        <main>
+          <HeroSection />
+          <ConcreteJungleSection />
+          <PolicyIntroSection />
+          <ConceptSection />
+          <ProgressSection />
+          <PivotSection />
+          <ChallengeSection />
+          <ResponseSection />
+          <SynthesisSection />
+          <ReferencesSection />
+        </main>
+        <FooterSection />
+      </div>
+    </>
   )
 }
